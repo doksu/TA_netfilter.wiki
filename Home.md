@@ -62,8 +62,6 @@ To function properly, TA_netfilter requires the following software:
 - Splunk Enterprise 6.2+
 - Splunk Common Information Model 4.3+
 
-If you wish to use the optional uid lookup, please install and configure TA_linux_auditd (https://splunkbase.splunk.com/app/2642/)
-
 ### Installation
 
 This app should be installed on all heavy forwarders, indexers and search heads in your environment as it has both index-time and search-time configurations.
