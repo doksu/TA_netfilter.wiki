@@ -75,11 +75,17 @@ The approach of using a linux:netfilter sourcetype is also advantageous because 
 ### Configuration
 
 If you configure iptables to log network traffic not being dropped, please append the ACTION field using 'log-prefix'. For example:
+
     -A OUTPUT -p tcp --tcp-flags ALL SYN,ACK -j LOG --log-prefix "ACTION=ACCEPT "
 Please see the 'netfilter_action' lookup for ACTION values normalised to the CIM (we recommend iptables target values: ACCEPT, DROP, REJECT).
 
+
 It's recommended to log the uid and gid of the process that produces egress traffic using 'log-uid'. For example:
+
     -A OUTPUT -j LOG --log-prefix "ACTION=DROP " --log-uid
+
 If you choose to do this, then the uid can be automatically normalised to the CIM 'user' field by creating a local props.conf and uncommenting this line:
+
     LOOKUP-netfilter_user = posix_identities uid AS UID OUTPUT user
-However, the 'posix_identities' lookup used in provided by the Linux Auditd app (https://splunkbase.splunk.com/app/2642/) and so it must be installed and configured prior.
+
+However, the 'posix_identities' lookup used is provided by the Linux Auditd app (https://splunkbase.splunk.com/app/2642/) and so it must be installed and configured prior.
