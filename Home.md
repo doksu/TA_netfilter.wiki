@@ -77,7 +77,8 @@ The approach of using a linux:netfilter sourcetype is also advantageous because 
 Please configure iptables when logging network traffic to append the ACTION field using 'log-prefix'. For example:
 
     -A OUTPUT -p tcp --tcp-flags ALL SYN,ACK -j LOG --log-prefix "ACTION=ACCEPT "
-Please see the 'netfilter_action' lookup for ACTION values normalised to the CIM (we recommend iptables target values: ACCEPT, DROP, REJECT).
+
+See the 'netfilter_action' lookup for ACTION values normalised to the CIM (we recommend iptables target values: ACCEPT, DROP, REJECT).
 
 
 It's recommended to log the uid and gid of the process that produces egress traffic using 'log-uid'. For example:
