@@ -74,7 +74,7 @@ The approach of using a linux:netfilter sourcetype is also advantageous because 
 
 ### Configuration
 
-If you configure iptables to log network traffic not being dropped, please append the ACTION field using 'log-prefix'. For example:
+Please configure iptables when logging network traffic to append the ACTION field using 'log-prefix'. For example:
 
     -A OUTPUT -p tcp --tcp-flags ALL SYN,ACK -j LOG --log-prefix "ACTION=ACCEPT "
 Please see the 'netfilter_action' lookup for ACTION values normalised to the CIM (we recommend iptables target values: ACCEPT, DROP, REJECT).
