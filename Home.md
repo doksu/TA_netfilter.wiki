@@ -90,3 +90,13 @@ If you choose to do this, then the uid can be automatically normalised to the CI
     LOOKUP-netfilter_user = posix_identities uid AS UID OUTPUT user
 
 However, the 'posix_identities' lookup used is provided by the Linux Auditd app (https://splunkbase.splunk.com/app/2642/) and so it must be installed and configured prior.
+
+#### Enterprise Security
+
+When Enterprise Security is installed in the same search environment as other apps, it automatically modifies their metadata (specifically, it adds 'import' - please see [here](http://docs.splunk.com/Documentation/ES/latest/Install/InstallTechnologyAdd-ons#Use_the_Update_ES_modular_input) for more information). This can cause apps to not "see" the search-time artefacts (such as lookups) of other apps.
+
+If using the app in the same search environment as ES, the app import regex needs to be changed to support TAs that use the underscore naming convention. Please modify SplunkEnterpriseSecuritySuite/local/inputs.conf to include:
+
+    [app_imports_update://update_es]
+    disabled = 0
+    app_regex = (appsbrowser)|(search)|([ST]A[-_].*)|(Splunk_[ST]A_.*)|(DA-ESS-.*)|(Splunk_DA-ESS_.*)
